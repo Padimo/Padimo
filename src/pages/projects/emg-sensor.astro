@@ -1,0 +1,189 @@
+---
+import "../../styles/global.css";
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="A five-string electric violin built from 3D-printed parts, carbon-fiber reinforcement, and a piezoelectric pickup."
+        />
+        <link rel="preconnect" href="https://rsms.me/" />
+        <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <title>EMG Sensor</title>
+    </head>
+
+    <body class="bg-[#0b1126] text-slate-200 selection:bg-[#aaccff] selection:text-[#113399]">
+        <div class="mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-16 lg:py-0">
+            <div class="lg:flex lg:justify-between lg:gap-16">
+                <header class="lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[38%] lg:min-w-[360px] lg:flex-col lg:justify-center lg:py-16 mb-10">
+                    <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] p-8 shadow-2xl shadow-blue-950/20 backdrop-blur">
+                        <div class="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-blue-500/10 blur-3xl"></div>
+
+                        <p class="mb-6 text-xs font-semibold uppercase tracking-[0.25em] text-[#aaccff]">
+                            Project Writeup
+                        </p>
+
+                        <h1 class="mb-4 text-4xl font-medium tracking-tight text-white sm:text-5xl lg:text-6xl">
+                            EMG Sensor
+                        </h1>
+
+                        <p class="group flex items-center gap-5 mb-4 text-m font-bold uppercase tracking-[0.2em] text-slate-500 transition hover:text-cyan-200">
+                            [IN PROGRESS]
+                        </p>
+                        
+                        <p class="max-w-sm text-base leading-7 text-slate-400">
+                            A low-cost wearable, wireless electromyography
+                            device.
+                        </p>
+
+                        <nav class="mt-8 hidden lg:block">
+                            <div class="space-y-5">
+                                <a
+                                    href="#overview"
+                                    class="group flex items-center gap-5 text-xs font-bold uppercase tracking-[0.2em] text-slate-500 transition hover:text-slate-200"
+                                >
+                                    <span class="h-px w-10 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-300"></span>
+                                    Overview
+                                </a>
+
+                                <a
+                                    href="#hardware"
+                                    class="group flex items-center gap-5 text-xs font-bold uppercase tracking-[0.2em] text-slate-500 transition hover:text-slate-200"
+                                >
+                                    <span class="h-px w-10 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-300"></span>
+                                    Hardware
+                                </a>
+
+                                <a
+                                    href="#iteration"
+                                    class="group flex items-center gap-5 text-xs font-bold uppercase tracking-[0.2em] text-slate-500 transition hover:text-slate-200"
+                                >
+                                    <span class="h-px w-10 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-300"></span>
+                                    Iteration
+                                </a>
+
+                                <a
+                                    href="#lessons"
+                                    class="group flex items-center gap-5 text-xs font-bold uppercase tracking-[0.2em] text-slate-500 transition hover:text-slate-200"
+                                >
+                                    <span class="h-px w-10 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-300"></span>
+                                    Final Thoughts
+                                </a>
+
+                                <a
+                                    href="/projects"
+                                    class="group flex items-center gap-5 text-xs font-bold uppercase tracking-[0.2em] text-[#aaccff] transition hover:text-white"
+                                >
+                                    <span class="h-px w-10 bg-[#aaccff] transition-all group-hover:w-16"></span>
+                                    Return to Projects
+                                </a>
+                            </div>
+                        </nav>
+                    </div>
+                </header>
+
+                <main class="w-full lg:w-[62%] lg:py-24">
+                    <section id="overview" class="scroll-mt-16">
+                        <div class="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035]">
+                            <img
+                                src="/images/emg.gif"
+                                alt="Fully assembled five-string electric violin"
+                                class="aspect-[9/10] w-full object-cover"
+                            />
+                        </div>
+
+                        <div class="mt-8">
+                            <p class="text-lg leading-8 text-slate-300">
+                                Muscles create many action potentials during a movement, 
+                                like moving your arm or closing your hands. This creates 
+                                a measurable signal that can be amplified and read by an ADC. 
+                            </p>
+                            <p class="mt-5 leading-7 text-slate-400">
+                                This project is a work in progress! Currently, the board uses an
+                                INA128 to amplify the difference between two electrodes separated by
+                                about 1cm on the bottom of the wrist, and outputs the differential
+                                signal to the ADC on an ESP32-S3. However, the board has no signal filtering
+                                to effectively eliminate common-mode noise, so the 60Hz noise often 
+                                saturates the amplifier and removes any trace of a good signal. 
+                                <br><br>
+                                Current work is centered around including a driven right leg circuit
+                                to reduce noise and significantly improve the signal quality. The board
+                                footprint will also be reduced and battery circuitry improved. 
+                            </p>
+                        </div>
+                    </section>
+
+                    <section id="hardware" class="mt-20 scroll-mt-16">
+                        <div class="mt-8 gap-8">
+                            <div>
+                                <h2 class="text-xl font-semibold uppercase tracking-[0.22em] text-[#aaccff] mb-6">
+                                    Hardware
+                                </h2>
+                            </div>
+                            <div class="space-y-4">
+                                <img
+                                    src="/images/emg-schematic.png"
+                                    alt="Labeled printed parts of the electric violin"
+                                    class="w-full rounded-2xl border border-white/10"
+                                />
+                                <img
+                                    src="/images/emg-pcb.png"
+                                    alt="Exploded view of the electric violin"
+                                    class="w-full rounded-2xl border border-white/10"
+                                />
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="iteration" class="mt-20 scroll-mt-16">
+                        <h2 class="text-xl font-semibold uppercase tracking-[0.22em] text-[#aaccff]">
+                            Iteration
+                        </h2>
+
+                        <div class="mt-8 rounded-3xl border border-white/10 bg-white/[0.035] p-7 sm:p-9">
+                            <p class="mt-5 leading-7 text-slate-400">
+                                The 60 Hz hum from AC power lines saturates the INA128 and overwhelms the signal. 
+                                To rectify this, a driven right leg circuit will be added to reduce the common-mode noise. 
+                                To cut motion noise, cylindrical electrodes will be added to a compression band, 
+                                similar to the Meta Neural Band construction. 
+                            </p>
+                            <p class="mt-5 leading-7 text-slate-400">
+                                The second revision of the board will also include improved battery management 
+                                and will feature a smaller board footprint by moving from the ESP32-S3 WROOM module
+                                to a dedicated nRF32 chip with supporting circuitry. 
+                            </p>
+                        </div>
+                    </section>
+
+                    <section id="lessons" class="mt-20 scroll-mt-16 pb-24">
+                        <h2 class="text-xl font-semibold uppercase tracking-[0.22em] text-[#aaccff]">
+                            Final Thoughts
+                        </h2>
+                        <div class="mt-8">
+                            <p class="text-lg leading-8 text-slate-300">
+                                This project is something I intend to keep working on for a while. 
+                                Eventually, I hope to add an IMU and run Kalman filters to create a 
+                                pair of wrist-based battery-powered input device that could 
+                                allow me to manipulate CAD objects more easily than a mouse. 
+                            </p>
+                        </div>
+                        <div class="mt-10 flex items-center justify-between border-t border-white/10 pt-6 text-xs text-slate-600">
+                            <span>Five-String Electric Violin</span>
+                            <a
+                                href="#overview"
+                                class="transition hover:text-slate-300"
+                            >
+                                Back to top ↑
+                            </a>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </body>
+</html>
